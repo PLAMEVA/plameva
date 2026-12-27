@@ -15,7 +15,7 @@ Open [Releases](../../releases/latest) and download **PLAMEVA-v1.0.0.apk** (Andr
 - **Learn:** topics, glossary, quizzes
 
 ## Screenshots
-<img src="screenshot-1.png" width="250"> <img src="screenshot-2.png" width="250"> <img src="screenshot-3.png" width="250">
+<img src="screenshots/Screenshot-1.jpg" width="250"> <img src="screenshots/Screenshot-2.jpg" width="250"> <img src="screenshots/Screenshot-3.jpg" width="250"> <img src="screenshots/Screenshot-4.jpg" width="250"> <img src="screenshots/Screenshot-5.jpg" width="250">
 
 *Screenshots show fictional demo data.*
 
