@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px/1.5 system-ui;max-width:640px;margin:auto;padding:16px}input,button{display:block;width:100%;padding:12px;margin:8px 0}</style><title>Delete your PLAMEVA account</title><h1>Delete your PLAMEVA account</h1><p>This permanently deletes your sign-in, profile and personal cloud data. Records added to a team stay with that organisation. Help: plamevainfo@gmail.com</p><input id=e type=email placeholder=Email><input id=p type=password placeholder=Password><button id=b>Delete my account</button><p id=m></p><script>
+const K='AIzaSyA_Xe7iBE7yNEiwyL3l2MA_R3SsGkXdYPM',F='https://firestore.googleapis.com/v1/',R=F+'projects/plameva/databases/(default)/documents/';
+async function call(u,o){const r=await fetch(u,o),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error?j.error.message:r.status);return j}
+const auth=(m,b)=>call('https://identitytoolkit.googleapis.com/v1/accounts:'+m+'?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+b.onclick=async()=>{if(!confirm('Delete this account permanently?'))return;m.textContent='Working…';b.disabled=true;
+try{const j=await auth('signInWithPassword',{email:e.value,password:p.value,returnSecureToken:true}),h={Authorization:'Bearer '+j.idToken},base=R+'users/'+j.localId+'/records';
+for(;;){const l=await call(base+'?pageSize=300',{headers:h});if(!l.documents)break;for(const d of l.documents)await call(F+d.name,{method:'DELETE',headers:h})}
+await call(R+'profiles/'+j.localId,{method:'DELETE',headers:h});await auth('delete',{idToken:j.idToken});m.textContent='Your account has been deleted.'}
+catch(x){m.textContent='Could not delete: '+x.message;b.disabled=false}};
+</script>
